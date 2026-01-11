@@ -1,0 +1,54 @@
+{
+  "kafka": {
+    "bootstrap_servers": ["kafka:29092"],
+    "topic": "traffic-events",
+    "partitions": 6,
+    "batch_size": 50,
+    "compression_type": "snappy",
+    "acks": "all",
+    "retries": 3
+  },
+  "generation": {
+    "sensors_count": 50,
+    "roads_count": 100,
+    "zones": [
+      "Centre-Ville",
+      "Quartier Nord",
+      "Quartier Sud",
+      "Quartier Est",
+      "Quartier Ouest",
+      "Zone Industrielle",
+      "Zone Résidentielle",
+      "Périphérie"
+    ],
+    "road_types": ["autoroute", "avenue", "rue", "boulevard"],
+    "events_per_cycle_min": 5,
+    "events_per_cycle_max": 15,
+    "cycle_interval_seconds": 2
+  },
+  "simulation": {
+    "enable_rush_hours": true,
+    "rush_hour_morning_start": 7,
+    "rush_hour_morning_end": 9,
+    "rush_hour_evening_start": 17,
+    "rush_hour_evening_end": 19,
+    "rush_hour_multiplier": 2.0,
+    "night_hours_start": 22,
+    "night_hours_end": 6,
+    "night_hours_multiplier": 0.3,
+    "enable_weekend_pattern": true,
+    "weekend_multiplier": 0.7,
+    "enable_special_events": true,
+    "accident_probability": 0.01,
+    "roadwork_probability": 0.005
+  },
+  "thresholds": {
+    "congestion_occupancy": 70,
+    "congestion_speed": 30,
+    "congestion_vehicle_count": 100
+  },
+  "monitoring": {
+    "enable_metrics": true,
+    "log_interval_events": 100
+  }
+}

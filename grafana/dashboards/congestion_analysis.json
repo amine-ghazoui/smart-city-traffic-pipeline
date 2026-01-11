@@ -1,0 +1,529 @@
+{
+    "dashboard": {
+        "id": null,
+        "uid": "congestion-analysis",
+        "title": "Smart City - Analyse de Congestion",
+        "tags": [
+            "traffic",
+            "smart-city",
+            "congestion"
+        ],
+        "timezone": "browser",
+        "schemaVersion": 16,
+        "version": 0,
+        "refresh": "1m",
+        "panels": [
+            {
+                "id": 1,
+                "gridPos": {
+                    "h": 12,
+                    "w": 24,
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "heatmap",
+                "title": "Carte de Chaleur - Congestion par Zone et Heure",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Congestion Heatmap"
+                    }
+                ],
+                "options": {
+                    "calculate": true,
+                    "calculation": {
+                        "xBuckets": {
+                            "mode": "size",
+                            "value": "1h"
+                        }
+                    },
+                    "cellGap": 2,
+                    "color": {
+                        "mode": "scheme",
+                        "scheme": "Spectral",
+                        "steps": 128
+                    },
+                    "yAxis": {
+                        "axisPlacement": "left"
+                    }
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "hideFrom": {
+                                "tooltip": false,
+                                "viz": false,
+                                "legend": false
+                            },
+                            "scaleDistribution": {
+                                "type": "linear"
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "id": 2,
+                "gridPos": {
+                    "h": 10,
+                    "w": 12,
+                    "x": 0,
+                    "y": 12
+                },
+                "type": "graph",
+                "title": "Évolution Horaire de la Congestion",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Hourly Congestion Pattern"
+                    }
+                ],
+                "xaxis": {
+                    "mode": "time",
+                    "show": true
+                },
+                "yaxes": [
+                    {
+                        "format": "percent",
+                        "label": "Taux de congestion",
+                        "show": true
+                    }
+                ],
+                "lines": true,
+                "fill": 3,
+                "linewidth": 2,
+                "pointradius": 3,
+                "points": true,
+                "legend": {
+                    "show": true,
+                    "values": true,
+                    "current": true,
+                    "max": true,
+                    "avg": true
+                },
+                "alert": {
+                    "conditions": [
+                        {
+                            "evaluator": {
+                                "params": [
+                                    70
+                                ],
+                                "type": "gt"
+                            },
+                            "operator": {
+                                "type": "and"
+                            },
+                            "query": {
+                                "params": [
+                                    "A",
+                                    "5m",
+                                    "now"
+                                ]
+                            },
+                            "reducer": {
+                                "params": [],
+                                "type": "avg"
+                            },
+                            "type": "query"
+                        }
+                    ],
+                    "executionErrorState": "alerting",
+                    "frequency": "1m",
+                    "handler": 1,
+                    "name": "Congestion Alert",
+                    "noDataState": "no_data",
+                    "notifications": []
+                }
+            },
+            {
+                "id": 3,
+                "gridPos": {
+                    "h": 10,
+                    "w": 12,
+                    "x": 12,
+                    "y": 12
+                },
+                "type": "piechart",
+                "title": "Répartition de la Congestion par Type de Route",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Congestion by Road Type"
+                    }
+                ],
+                "options": {
+                    "pieType": "donut",
+                    "displayLabels": [
+                        "name",
+                        "percent"
+                    ],
+                    "legend": {
+                        "show": true,
+                        "placement": "right",
+                        "values": [
+                            "value",
+                            "percent"
+                        ]
+                    }
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "custom": {
+                            "hideFrom": {
+                                "tooltip": false,
+                                "viz": false,
+                                "legend": false
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "id": 4,
+                "gridPos": {
+                    "h": 10,
+                    "w": 24,
+                    "x": 0,
+                    "y": 22
+                },
+                "type": "table",
+                "title": "Détails des Zones Congestionnées",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Congested Zones Details"
+                    }
+                ],
+                "options": {
+                    "showHeader": true,
+                    "sortBy": [
+                        {
+                            "displayName": "Événements de congestion",
+                            "desc": true
+                        }
+                    ]
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "align": "auto",
+                            "displayMode": "auto"
+                        }
+                    },
+                    "overrides": [
+                        {
+                            "matcher": {
+                                "id": "byName",
+                                "options": "Taux d'occupation moyen"
+                            },
+                            "properties": [
+                                {
+                                    "id": "custom.displayMode",
+                                    "value": "gradient-gauge"
+                                },
+                                {
+                                    "id": "min",
+                                    "value": 0
+                                },
+                                {
+                                    "id": "max",
+                                    "value": 100
+                                },
+                                {
+                                    "id": "unit",
+                                    "value": "percent"
+                                }
+                            ]
+                        },
+                        {
+                            "matcher": {
+                                "id": "byName",
+                                "options": "Vitesse moyenne"
+                            },
+                            "properties": [
+                                {
+                                    "id": "custom.displayMode",
+                                    "value": "color-background"
+                                },
+                                {
+                                    "id": "color",
+                                    "value": {
+                                        "mode": "thresholds"
+                                    }
+                                },
+                                {
+                                    "id": "thresholds",
+                                    "value": {
+                                        "mode": "absolute",
+                                        "steps": [
+                                            {
+                                                "value": null,
+                                                "color": "red"
+                                            },
+                                            {
+                                                "value": 30,
+                                                "color": "yellow"
+                                            },
+                                            {
+                                                "value": 50,
+                                                "color": "green"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "id": "unit",
+                                    "value": "velocitykmh"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 5,
+                "gridPos": {
+                    "h": 10,
+                    "w": 12,
+                    "x": 0,
+                    "y": 32
+                },
+                "type": "bargauge",
+                "title": "Top 10 Routes les Plus Congestionnées",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Top Congested Roads"
+                    }
+                ],
+                "options": {
+                    "orientation": "horizontal",
+                    "displayMode": "gradient",
+                    "showUnfilled": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "continuous-RdYlGr",
+                            "reverse": true
+                        },
+                        "min": 0,
+                        "max": 100,
+                        "unit": "percent"
+                    }
+                }
+            },
+            {
+                "id": 6,
+                "gridPos": {
+                    "h": 10,
+                    "w": 12,
+                    "x": 12,
+                    "y": 32
+                },
+                "type": "graph",
+                "title": "Comparaison Vitesse vs Taux d'Occupation",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Speed vs Occupancy"
+                    }
+                ],
+                "xaxis": {
+                    "mode": "time",
+                    "show": true
+                },
+                "yaxes": [
+                    {
+                        "format": "velocitykmh",
+                        "label": "Vitesse",
+                        "show": true
+                    },
+                    {
+                        "format": "percent",
+                        "label": "Occupation",
+                        "show": true
+                    }
+                ],
+                "lines": true,
+                "fill": 1,
+                "linewidth": 2,
+                "legend": {
+                    "show": true,
+                    "values": true,
+                    "current": true
+                }
+            },
+            {
+                "id": 7,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 0,
+                    "y": 42
+                },
+                "type": "stat",
+                "title": "Durée Moyenne de Congestion",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Average Congestion Duration"
+                    }
+                ],
+                "options": {
+                    "graphMode": "area",
+                    "colorMode": "value"
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 30,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 60,
+                                    "color": "red"
+                                }
+                            ]
+                        },
+                        "unit": "m"
+                    }
+                }
+            },
+            {
+                "id": 8,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 8,
+                    "y": 42
+                },
+                "type": "stat",
+                "title": "Impact Économique Estimé (€/h)",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Economic Impact"
+                    }
+                ],
+                "options": {
+                    "graphMode": "area",
+                    "colorMode": "background"
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 5000,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 10000,
+                                    "color": "red"
+                                }
+                            ]
+                        },
+                        "unit": "currencyEUR"
+                    }
+                }
+            },
+            {
+                "id": 9,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 16,
+                    "y": 42
+                },
+                "type": "stat",
+                "title": "Tendance de Congestion",
+                "targets": [
+                    {
+                        "refId": "A",
+                        "target": "Congestion Trend"
+                    }
+                ],
+                "options": {
+                    "graphMode": "area",
+                    "colorMode": "value",
+                    "textMode": "value_and_name"
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "percent"
+                    }
+                }
+            }
+        ],
+        "time": {
+            "from": "now-6h",
+            "to": "now"
+        },
+        "timepicker": {
+            "refresh_intervals": [
+                "30s",
+                "1m",
+                "5m",
+                "15m",
+                "30m",
+                "1h"
+            ]
+        },
+        "templating": {
+            "list": [
+                {
+                    "name": "zone",
+                    "type": "query",
+                    "label": "Zone",
+                    "multi": true,
+                    "includeAll": true
+                },
+                {
+                    "name": "road_type",
+                    "type": "query",
+                    "label": "Type de Route",
+                    "multi": true,
+                    "includeAll": true
+                }
+            ]
+        },
+        "annotations": {
+            "list": [
+                {
+                    "builtIn": 1,
+                    "datasource": "-- Grafana --",
+                    "enable": true,
+                    "hide": true,
+                    "iconColor": "rgba(0, 211, 255, 1)",
+                    "name": "Annotations & Alerts",
+                    "type": "dashboard"
+                }
+            ]
+        }
+    }
+}
